@@ -180,8 +180,8 @@ Projeyi çalıştırmadan önce aşağıdaki yazılımların bilgisayarınızda 
 #### 1️⃣ Projeyi Klonlayın
 
 ```bash
-git clone https://github.com/KULLANICI_ADI/barslab-blog.git
-cd barslab-blog
+git clone https://github.com/resulcetin09/blog.git
+cd blog
 ```
 
 #### 2️⃣ Bağımlılıkları Yükleyin
