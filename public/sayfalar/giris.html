@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Girişi - Barslab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .giris-wrapper {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f5f5f5;
+        }
+
+        .giris-kutu {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .giris-kutu h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+            font-size: 24px;
+        }
+
+        .giris-kutu input {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .giris-kutu input:focus {
+            border-color: #3498db;
+        }
+
+        .giris-kutu button {
+            width: 100%;
+            padding: 13px;
+            background: #2c3e50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .giris-kutu button:hover {
+            background: #3498db;
+        }
+
+        .hata-mesaj {
+            color: #e74c3c;
+            font-size: 14px;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="giris-wrapper">
+        <div class="giris-kutu">
+            <h2> Admin Girişi</h2>
+            <input type="text" id="kullanici" placeholder="Kullanıcı adı">
+            <input type="password" id="sifre" placeholder="Şifre">
+            <button onclick="girisYap()">Giriş Yap</button>
+            <p class="hata-mesaj" id="hataMesaj"></p>
+        </div>
+    </div>
+
+    <script>
+        function girisYap() {
+            const kullanici = document.getElementById('kullanici').value.trim();
+            const sifre = document.getElementById('sifre').value.trim();
+
+            if (!kullanici || !sifre) {
+                document.getElementById('hataMesaj').style.display = 'block';
+                document.getElementById('hataMesaj').textContent = 'Lütfen tüm alanları doldurun!';
+                return;
+            }
+
+            fetch('/api/giris', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ kullanici, sifre })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.basarili) {
+                    window.location.href = '/admin';
+                } else {
+                    document.getElementById('hataMesaj').style.display = 'block';
+                    document.getElementById('hataMesaj').textContent = data.mesaj;
+                }
+            });
+        }
+
+        // Enter tuşuyla giriş yap
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') girisYap();
+        });
+    </script>
+
+</body>
+</html>

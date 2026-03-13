@@ -1,0 +1,295 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* NAVBAR */
+nav {
+    background-color: #ffffff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav .logo {
+    font-size: 22px;
+    font-weight: 700;
+    color: #2c3e50;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+nav .logo img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 30px;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: #555;
+    font-size: 15px;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+nav ul li a:hover {
+    color: #2c3e50;
+}
+
+/* HERO (Ana sayfa büyük alan) */
+.hero {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    color: white;
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.85;
+    margin-bottom: 30px;
+}
+
+.hero a {
+    background: white;
+    color: #2c3e50;
+    padding: 12px 30px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: transform 0.2s;
+}
+
+.hero a:hover {
+    transform: scale(1.05);
+}
+
+/* KART ALANI */
+.container {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.container h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    padding-left: 12px;
+}
+
+.kartlar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.kart {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+}
+
+.kart h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.kart p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.kart .tarih {
+    font-size: 12px;
+    color: #aaa;
+}
+
+/* ADMIN PANEL */
+.admin-container {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+.admin-container h2 {
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: #2c3e50;
+    border-left: 4px solid #3498db;
+    padding-left: 12px;
+}
+
+.form-alan {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    margin-bottom: 40px;
+}
+
+.form-alan input,
+.form-alan textarea {
+    width: 100%;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: inherit;
+    outline: none;
+    transition: border 0.2s;
+}
+
+.form-alan input:focus,
+.form-alan textarea:focus {
+    border-color: #3498db;
+}
+
+.form-alan textarea {
+    height: 150px;
+    resize: vertical;
+}
+
+.form-alan button {
+    background: #2c3e50;
+    color: white;
+    padding: 12px 30px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.form-alan button:hover {
+    background: #3498db;
+}
+
+/* YAZI LİSTESİ (Admin) */
+.yazi-listesi {
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    overflow: hidden;
+}
+
+.yazi-item {
+    padding: 20px 25px;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.yazi-item:last-child {
+    border-bottom: none;
+}
+
+.yazi-item h4 {
+    font-size: 16px;
+    color: #2c3e50;
+}
+
+.yazi-item span {
+    font-size: 12px;
+    color: #aaa;
+    margin-top: 4px;
+    display: block;
+}
+
+.butonlar {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-sil {
+    background: #e74c3c;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-sil:hover {
+    background: #c0392b;
+}
+
+.btn-duzenle {
+    background: #3498db;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: background 0.2s;
+}
+
+.btn-duzenle:hover {
+    background: #2980b9;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #2c3e50;
+    color: #aaa;
+    font-size: 14px;
+    margin-top: 60px;
+}
+
+/* SAYFA MİNİMUM YÜKSEKLİK - footer alta yapışık kalsın */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container, .admin-container {
+    flex: 1;
+}
+
+footer {
+    margin-top: auto;
+}

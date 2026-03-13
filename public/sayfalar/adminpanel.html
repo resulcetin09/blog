@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Barslab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        /* MODAL */
+        .modal-arka {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-arka.aktif {
+            display: flex;
+        }
+
+        .modal-kutu {
+            background: white;
+            padding: 35px;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+        }
+
+        .modal-kutu h3 {
+            margin-bottom: 20px;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+
+        .modal-kutu input,
+        .modal-kutu textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .modal-kutu input:focus,
+        .modal-kutu textarea:focus {
+            border-color: #3498db;
+        }
+
+        .modal-kutu textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        .modal-butonlar {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .btn-kaydet {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-kaydet:hover {
+            background: #3498db;
+        }
+
+        .btn-iptal {
+            background: #f0f0f0;
+            color: #555;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-iptal:hover {
+            background: #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="/" class="logo"><img src="/img/logo.png" alt="BarsLab Logo"></a>
+        <ul>
+            <li><a href="/">Ana Sayfa</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/cikis" style="color: #e74c3c;">Çıkış Yap</a></li>
+        </ul>
+    </nav>
+
+    <!-- ADMİN PANEL -->
+    <div class="admin-container">
+        <h2>Admin Panel</h2>
+
+        <!-- YAZI EKLEME FORMU -->
+        <div class="form-alan">
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Yeni Yazı Ekle</h3>
+            <input type="text" id="baslik" placeholder="Yazı başlığı...">
+            <textarea id="icerik" placeholder="Yazı içeriği..."></textarea>
+            <button onclick="yaziEkle()">Yazıyı Yayınla</button>
+        </div>
+
+        <!-- YAZILARIN LİSTESİ -->
+        <h3 style="margin-bottom: 20px; color: #2c3e50;">Mevcut Yazılar</h3>
+        <div class="yazi-listesi" id="yaziListesi"></div>
+    </div>
+
+    <!-- DÜZENLEME MODALI -->
+    <div class="modal-arka" id="modalArka">
+        <div class="modal-kutu">
+            <h3>✏️ Yazıyı Düzenle</h3>
+            <input type="text" id="modalBaslik" placeholder="Yazı başlığı...">
+            <textarea id="modalIcerik" placeholder="Yazı içeriği..."></textarea>
+            <div class="modal-butonlar">
+                <button class="btn-iptal" onclick="modalKapat()">İptal</button>
+                <button class="btn-kaydet" onclick="degisiklikleriKaydet()">Kaydet</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 Barslab Blog. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        let duzenlenecekId = null;
+
+        // Yazıları yükle
+        function yazilariYukle() {
+            fetch('/api/yazilar')
+                .then(res => res.json())
+                .then(yazilar => {
+                    const liste = document.getElementById('yaziListesi');
+
+                    if (yazilar.length === 0) {
+                        liste.innerHTML = '<p style="padding:20px; color:#aaa;">Henüz yazı yok.</p>';
+                        return;
+                    }
+
+                    liste.innerHTML = '';
+                    yazilar.forEach(yazi => {
+                        liste.innerHTML += `
+                            <div class="yazi-item" id="item-${yazi.id}">
+                                <div>
+                                    <h4>${yazi.baslik}</h4>
+                                    <span>${yazi.tarih}</span>
+                                </div>
+                                <div class="butonlar">
+                                    <button class="btn-duzenle" onclick="modalAc(${yazi.id}, '${yazi.baslik.replace(/'/g, "\\'")}', '${yazi.icerik.replace(/'/g, "\\'")}')">Düzenle</button>
+                                    <button class="btn-sil" onclick="yaziSil(${yazi.id})">Sil</button>
+                                </div>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        // Yeni yazı ekle
+        function yaziEkle() {
+            const baslik = document.getElementById('baslik').value.trim();
+            const icerik = document.getElementById('icerik').value.trim();
+
+            if (!baslik || !icerik) {
+                alert('Lütfen başlık ve içerik girin!');
+                return;
+            }
+
+            fetch('/api/yazilar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ baslik, icerik })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.mesaj);
+                document.getElementById('baslik').value = '';
+                document.getElementById('icerik').value = '';
+                yazilariYukle();
+            });
+        }
+
+        // Yazı sil
+        function yaziSil(id) {
+            if (!confirm('Bu yazıyı silmek istediğinize emin misiniz?')) return;
+
+            fetch(`/api/yazilar/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.mesaj);
+                    yazilariYukle();
+                });
+        }
+
+        // Modalı aç
+        function modalAc(id, baslik, icerik) {
+            duzenlenecekId = id;
+            document.getElementById('modalBaslik').value = baslik;
+            document.getElementById('modalIcerik').value = icerik;
+            document.getElementById('modalArka').classList.add('aktif');
+        }
+
+        // Modalı kapat
+        function modalKapat() {
+            duzenlenecekId = null;
+            document.getElementById('modalArka').classList.remove('aktif');
+        }
+
+        // Modal dışına tıklayınca kapat
+        document.getElementById('modalArka').addEventListener('click', function(e) {
+            if (e.target === this) modalKapat();
+        });
+
+        // Değişiklikleri kaydet
+        function degisiklikleriKaydet() {
+            const yeniBaslik = document.getElementById('modalBaslik').value.trim();
+            const yeniIcerik = document.getElementById('modalIcerik').value.trim();
+
+            if (!yeniBaslik || !yeniIcerik) {
+                alert('Lütfen tüm alanları doldurun!');
+                return;
+            }
+
+            fetch(`/api/yazilar/${duzenlenecekId}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ baslik: yeniBaslik, icerik: yeniIcerik })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(data.mesaj);
+                modalKapat();
+                yazilariYukle();
+            });
+        }
+
+        // Sayfa açılınca yazıları yükle
+        yazilariYukle();
+    </script>
+
+</body>
+</html>

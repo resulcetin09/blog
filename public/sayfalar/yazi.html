@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yazı - Barslab</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .yazi-hero {
+    background: linear-gradient(135deg, #2c3e50, #3498db);
+    padding: 80px 20px;
+    text-align: center;
+    color: white;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+        .yazi-hero h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+            line-height: 1.3;
+        }
+
+        .yazi-hero .meta {
+            font-size: 14px;
+            opacity: 0.75;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .yazi-icerik-alani {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 40px;
+}
+        .geri-don {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #3498db;
+            text-decoration: none;
+            font-size: 15px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            transition: gap 0.2s;
+        }
+
+        .geri-don:hover {
+            gap: 10px;
+        }
+
+       .icerik-kutu {
+    background: white;
+    border-radius: 12px;
+    padding: 50px 60px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    font-size: 17px;
+    line-height: 1.9;
+    color: #444;
+    white-space: pre-wrap;
+    min-height: 300px;
+}
+        .paylasim {
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .paylasim span {
+            font-size: 14px;
+            color: #aaa;
+        }
+
+        .paylasim a {
+            background: #2c3e50;
+            color: white;
+            padding: 10px 22px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+
+        .paylasim a:hover {
+            background: #3498db;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <a href="/" class="logo"><img src="/img/logo.png" alt="BarsLab Logo"></a>
+        <ul>
+            <li><a href="/">Ana Sayfa</a></li>
+            <li><a href="/blog">Blog</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+    </nav>
+
+    <!-- YAZI HERO -->
+    <div class="yazi-hero">
+        <h1 id="baslik">Yükleniyor...</h1>
+        <div class="meta">
+            <span>📅</span>
+            <span id="tarih"></span>
+        </div>
+    </div>
+
+    <!-- YAZI İÇERİĞİ -->
+    <div class="yazi-icerik-alani">
+        <a href="/blog" class="geri-don">← Blog'a Dön</a>
+        <div class="icerik-kutu">
+            <div id="icerik"></div>
+            <div class="paylasim">
+                <span>Bu yazıyı faydalı buldunuz mu?</span>
+                <a href="/blog">Diğer Yazıları Gör</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2024 Barslab Blog. Tüm hakları saklıdır.</p>
+    </footer>
+
+    <script>
+        const id = window.location.pathname.split('/')[2];
+
+fetch(`/api/yazilar/${id}`)
+    .then(res => res.json())
+    .then(yazi => {
+        document.title = yazi.baslik + ' - Barslab';
+        document.getElementById('baslik').textContent = yazi.baslik;
+        document.getElementById('tarih').textContent = yazi.tarih;
+        document.getElementById('icerik').textContent = yazi.icerik;
+    });
+    </script>
+
+</body>
+</html>
