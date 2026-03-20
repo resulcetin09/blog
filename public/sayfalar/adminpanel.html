@@ -6,6 +6,99 @@
     <title>Admin Panel - Barslab</title>
     <link rel="stylesheet" href="/css/style.css">
     <style>
+        /* SEKMELER */
+        .sekmeler {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 0;
+        }
+
+        .sekme {
+            padding: 12px 25px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            color: #888;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            transition: all 0.2s;
+        }
+
+        .sekme.aktif {
+            color: #2c3e50;
+            border-bottom-color: #3498db;
+        }
+
+        .sekme-icerik { display: none; }
+        .sekme-icerik.aktif { display: block; }
+
+        /* YORUM KARTLARI */
+        .yorum-kart {
+            background: white;
+            border-radius: 10px;
+            padding: 20px 25px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .yorum-kart .yorum-sol h4 {
+            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 4px;
+        }
+
+        .yorum-kart .yorum-sol .yazi-adi {
+            font-size: 12px;
+            color: #3498db;
+            margin-bottom: 8px;
+        }
+
+        .yorum-kart .yorum-sol p {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.5;
+        }
+
+        .yorum-kart .yorum-sol .tarih {
+            font-size: 12px;
+            color: #aaa;
+            margin-top: 8px;
+        }
+
+        .yorum-butonlar {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-onayla {
+            background: #2ecc71;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+
+        .btn-onayla:hover { background: #27ae60; }
+
+        .onaylandi-badge {
+            background: #eafaf1;
+            color: #27ae60;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
         /* MODAL */
         .modal-arka {
             display: none;
@@ -18,9 +111,7 @@
             justify-content: center;
         }
 
-        .modal-arka.aktif {
-            display: flex;
-        }
+        .modal-arka.aktif { display: flex; }
 
         .modal-kutu {
             background: white;
@@ -31,11 +122,7 @@
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
         }
 
-        .modal-kutu h3 {
-            margin-bottom: 20px;
-            color: #2c3e50;
-            font-size: 20px;
-        }
+        .modal-kutu h3 { margin-bottom: 20px; color: #2c3e50; font-size: 20px; }
 
         .modal-kutu input,
         .modal-kutu textarea {
@@ -51,14 +138,9 @@
         }
 
         .modal-kutu input:focus,
-        .modal-kutu textarea:focus {
-            border-color: #3498db;
-        }
+        .modal-kutu textarea:focus { border-color: #3498db; }
 
-        .modal-kutu textarea {
-            height: 150px;
-            resize: vertical;
-        }
+        .modal-kutu textarea { height: 150px; resize: vertical; }
 
         .modal-butonlar {
             display: flex;
@@ -77,9 +159,7 @@
             transition: background 0.2s;
         }
 
-        .btn-kaydet:hover {
-            background: #3498db;
-        }
+        .btn-kaydet:hover { background: #3498db; }
 
         .btn-iptal {
             background: #f0f0f0;
@@ -89,17 +169,45 @@
             border-radius: 8px;
             font-size: 15px;
             cursor: pointer;
+        }
+
+        .btn-iptal:hover { background: #ddd; }
+
+        .btn-sabitle {
+            background: #f39c12;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
             transition: background 0.2s;
         }
 
-        .btn-iptal:hover {
-            background: #ddd;
+        .btn-sabitle:hover { background: #e67e22; }
+
+        .btn-sabitsiz {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        .btn-sabitsiz:hover { background: #7f8c8d; }
+
+        .bos-mesaj {
+            text-align: center;
+            color: #aaa;
+            padding: 40px;
+            font-size: 15px;
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav>
         <a href="/" class="logo"><img src="/img/logo.png" alt="BarsLab Logo"></a>
         <ul>
@@ -109,21 +217,42 @@
         </ul>
     </nav>
 
-    <!-- ADMİN PANEL -->
     <div class="admin-container">
         <h2>Admin Panel</h2>
 
-        <!-- YAZI EKLEME FORMU -->
-        <div class="form-alan">
-            <h3 style="margin-bottom: 20px; color: #2c3e50;">Yeni Yazı Ekle</h3>
-            <input type="text" id="baslik" placeholder="Yazı başlığı...">
-            <textarea id="icerik" placeholder="Yazı içeriği..."></textarea>
-            <button onclick="yaziEkle()">Yazıyı Yayınla</button>
+        <!-- SEKMELER -->
+        <div class="sekmeler">
+            <div class="sekme aktif" onclick="sekmeAc('yazilar')">📝 Yazılar</div>
+            <div class="sekme" onclick="sekmeAc('yorumlar')">💬 Yorumlar</div>
         </div>
 
-        <!-- YAZILARIN LİSTESİ -->
-        <h3 style="margin-bottom: 20px; color: #2c3e50;">Mevcut Yazılar</h3>
-        <div class="yazi-listesi" id="yaziListesi"></div>
+        <!-- YAZILAR SEKMESİ -->
+        <div class="sekme-icerik aktif" id="sekme-yazilar">
+            <div class="form-alan">
+                <h3 style="margin-bottom: 20px; color: #2c3e50;">Yeni Yazı Ekle</h3>
+                <input type="text" id="baslik" placeholder="Yazı başlığı...">
+                <textarea id="icerik" placeholder="Yazı içeriği..."></textarea>
+                <button onclick="yaziEkle()">Yazıyı Yayınla</button>
+            </div>
+
+            <h3 style="margin-bottom: 20px; color: #2c3e50;">Mevcut Yazılar</h3>
+            <div class="yazi-listesi" id="yaziListesi"></div>
+        </div>
+
+        <!-- YORUMLAR SEKMESİ -->
+        <div class="sekme-icerik" id="sekme-yorumlar">
+            <div style="display:flex; gap:15px; margin-bottom:25px;">
+                <button onclick="yorumFiltre('bekleyen')" id="btn-bekleyen"
+                    style="padding:10px 20px; border-radius:8px; border:none; background:#e74c3c; color:white; cursor:pointer; font-size:14px; font-weight:600;">
+                    ⏳ Bekleyenler
+                </button>
+                <button onclick="yorumFiltre('tumu')" id="btn-tumu"
+                    style="padding:10px 20px; border-radius:8px; border:2px solid #ddd; background:white; color:#555; cursor:pointer; font-size:14px;">
+                    📋 Tüm Yorumlar
+                </button>
+            </div>
+            <div id="yorumListesi"></div>
+        </div>
     </div>
 
     <!-- DÜZENLEME MODALI -->
@@ -139,37 +268,63 @@
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
-        <p>© 2024 Barslab Blog. Tüm hakları saklıdır.</p>
+        <p>Created By Resul Çetin</p>
     </footer>
 
     <script>
         let duzenlenecekId = null;
+        let mevcutYorumFiltre = 'bekleyen';
+        let yazilerCache = {};
+        // Sekme aç
+        function sekmeAc(sekme) {
+            document.querySelectorAll('.sekme').forEach(s => s.classList.remove('aktif'));
+            document.querySelectorAll('.sekme-icerik').forEach(s => s.classList.remove('aktif'));
+            event.target.classList.add('aktif');
+            document.getElementById('sekme-' + sekme).classList.add('aktif');
 
-        // Yazıları yükle
-        function yazilariYukle() {
-            fetch('/api/yazilar')
+            if (sekme === 'yorumlar') yorumlariYukle(mevcutYorumFiltre);
+        }
+
+        // Yorum filtre
+        function yorumFiltre(tip) {
+            mevcutYorumFiltre = tip;
+            document.getElementById('btn-bekleyen').style.background = tip === 'bekleyen' ? '#e74c3c' : 'white';
+            document.getElementById('btn-bekleyen').style.color = tip === 'bekleyen' ? 'white' : '#555';
+            document.getElementById('btn-bekleyen').style.border = tip === 'bekleyen' ? 'none' : '2px solid #ddd';
+            document.getElementById('btn-tumu').style.background = tip === 'tumu' ? '#2c3e50' : 'white';
+            document.getElementById('btn-tumu').style.color = tip === 'tumu' ? 'white' : '#555';
+            document.getElementById('btn-tumu').style.border = tip === 'tumu' ? 'none' : '2px solid #ddd';
+            yorumlariYukle(tip);
+        }
+
+        // Yorumları yükle
+        function yorumlariYukle(tip) {
+            const url = tip === 'bekleyen' ? '/api/yorumlar/bekleyen' : '/api/yorumlar/tumu';
+            fetch(url)
                 .then(res => res.json())
-                .then(yazilar => {
-                    const liste = document.getElementById('yaziListesi');
-
-                    if (yazilar.length === 0) {
-                        liste.innerHTML = '<p style="padding:20px; color:#aaa;">Henüz yazı yok.</p>';
+                .then(yorumlar => {
+                    const liste = document.getElementById('yorumListesi');
+                    if (yorumlar.length === 0) {
+                        liste.innerHTML = '<div class="bos-mesaj">Yorum bulunamadı.</div>';
                         return;
                     }
-
                     liste.innerHTML = '';
-                    yazilar.forEach(yazi => {
+                    yorumlar.forEach(yorum => {
                         liste.innerHTML += `
-                            <div class="yazi-item" id="item-${yazi.id}">
-                                <div>
-                                    <h4>${yazi.baslik}</h4>
-                                    <span>${yazi.tarih}</span>
+                            <div class="yorum-kart" id="yorum-${yorum.id}">
+                                <div class="yorum-sol">
+                                    <h4>👤 ${yorum.isim}</h4>
+                                    <div class="yazi-adi">📝 ${yorum.yazi_baslik}</div>
+                                    <p>${yorum.yorum}</p>
+                                    <div class="tarih">${yorum.tarih}</div>
                                 </div>
-                                <div class="butonlar">
-                                    <button class="btn-duzenle" onclick="modalAc(${yazi.id}, '${yazi.baslik.replace(/'/g, "\\'")}', '${yazi.icerik.replace(/'/g, "\\'")}')">Düzenle</button>
-                                    <button class="btn-sil" onclick="yaziSil(${yazi.id})">Sil</button>
+                                <div class="yorum-butonlar">
+                                    ${yorum.onaylandi
+                                        ? '<span class="onaylandi-badge">✓ Onaylandı</span>'
+                                        : `<button class="btn-onayla" onclick="yorumOnayla(${yorum.id})">✓ Onayla</button>`
+                                    }
+                                    <button class="btn-sil" onclick="yorumSil(${yorum.id})">Sil</button>
                                 </div>
                             </div>
                         `;
@@ -177,16 +332,65 @@
                 });
         }
 
-        // Yeni yazı ekle
+        // Yorum onayla
+        function yorumOnayla(id) {
+            fetch(`/api/yorumlar/${id}/onayla`, { method: 'PUT' })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.mesaj);
+                    yorumlariYukle(mevcutYorumFiltre);
+                });
+        }
+
+        // Yorum sil
+        function yorumSil(id) {
+            if (!confirm('Bu yorumu silmek istediğinize emin misiniz?')) return;
+            fetch(`/api/yorumlar/${id}`, { method: 'DELETE' })
+                .then(res => res.json())
+                .then(data => {
+                    alert(data.mesaj);
+                    yorumlariYukle(mevcutYorumFiltre);
+                });
+        }
+
+        // Yazıları yükle
+        function yazilariYukle() {
+    fetch('/api/yazilar')
+        .then(res => res.json())
+        .then(yazilar => {
+            const liste = document.getElementById('yaziListesi');
+            if (yazilar.length === 0) {
+                liste.innerHTML = '<p style="padding:20px; color:#aaa;">Henüz yazı yok.</p>';
+                return;
+            }
+            liste.innerHTML = '';
+            yazilerCache = {};
+            yazilar.forEach(yazi => {
+                yazilerCache[yazi.id] = yazi;
+                liste.innerHTML += `
+                    <div class="yazi-item" id="item-${yazi.id}">
+                        <div>
+                            <h4>${yazi.sabitli ? '📌 ' : ''}${yazi.baslik}</h4>
+                            <span>${yazi.tarih}</span>
+                        </div>
+                        <div class="butonlar">
+                            <button class="${yazi.sabitli ? 'btn-sabitsiz' : 'btn-sabitle'}"
+                                onclick="yaziyiSabitle(${yazi.id}, ${yazi.sabitli})">
+                                ${yazi.sabitli ? 'Sabiti Kaldır' : '📌 Sabitle'}
+                            </button>
+                            <button class="btn-duzenle" onclick="modalAc(${yazi.id})">Düzenle</button>
+                            <button class="btn-sil" onclick="yaziSil(${yazi.id})">Sil</button>
+                        </div>
+                    </div>
+                `;
+            });
+        });
+}
+
         function yaziEkle() {
             const baslik = document.getElementById('baslik').value.trim();
             const icerik = document.getElementById('icerik').value.trim();
-
-            if (!baslik || !icerik) {
-                alert('Lütfen başlık ve içerik girin!');
-                return;
-            }
-
+            if (!baslik || !icerik) { alert('Lütfen başlık ve içerik girin!'); return; }
             fetch('/api/yazilar', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -201,61 +405,53 @@
             });
         }
 
-        // Yazı sil
         function yaziSil(id) {
             if (!confirm('Bu yazıyı silmek istediğinize emin misiniz?')) return;
-
             fetch(`/api/yazilar/${id}`, { method: 'DELETE' })
                 .then(res => res.json())
-                .then(data => {
-                    alert(data.mesaj);
-                    yazilariYukle();
-                });
+                .then(data => { alert(data.mesaj); yazilariYukle(); });
         }
 
-        // Modalı aç
-        function modalAc(id, baslik, icerik) {
-            duzenlenecekId = id;
-            document.getElementById('modalBaslik').value = baslik;
-            document.getElementById('modalIcerik').value = icerik;
-            document.getElementById('modalArka').classList.add('aktif');
+        function yaziyiSabitle(id, mevcutDurum) {
+            fetch(`/api/yazilar/${id}/sabitle`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ sabitli: !mevcutDurum })
+            })
+            .then(res => res.json())
+            .then(data => { alert(data.mesaj); yazilariYukle(); });
         }
 
-        // Modalı kapat
+        function modalAc(id) {
+    const yazi = yazilerCache[id];
+    duzenlenecekId = id;
+    document.getElementById('modalBaslik').value = yazi.baslik;
+    document.getElementById('modalIcerik').value = yazi.icerik;
+    document.getElementById('modalArka').classList.add('aktif');
+}
+
         function modalKapat() {
             duzenlenecekId = null;
             document.getElementById('modalArka').classList.remove('aktif');
         }
 
-        // Modal dışına tıklayınca kapat
         document.getElementById('modalArka').addEventListener('click', function(e) {
             if (e.target === this) modalKapat();
         });
 
-        // Değişiklikleri kaydet
         function degisiklikleriKaydet() {
             const yeniBaslik = document.getElementById('modalBaslik').value.trim();
             const yeniIcerik = document.getElementById('modalIcerik').value.trim();
-
-            if (!yeniBaslik || !yeniIcerik) {
-                alert('Lütfen tüm alanları doldurun!');
-                return;
-            }
-
+            if (!yeniBaslik || !yeniIcerik) { alert('Lütfen tüm alanları doldurun!'); return; }
             fetch(`/api/yazilar/${duzenlenecekId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ baslik: yeniBaslik, icerik: yeniIcerik })
             })
             .then(res => res.json())
-            .then(data => {
-                alert(data.mesaj);
-                modalKapat();
-                yazilariYukle();
-            });
+            .then(data => { alert(data.mesaj); modalKapat(); yazilariYukle(); });
         }
 
-        // Sayfa açılınca yazıları yükle
         yazilariYukle();
     </script>
 

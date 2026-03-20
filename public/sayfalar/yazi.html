@@ -7,16 +7,16 @@
     <link rel="stylesheet" href="/css/style.css">
     <style>
         .yazi-hero {
-    background: linear-gradient(135deg, #2c3e50, #3498db);
-    padding: 80px 20px;
-    text-align: center;
-    color: white;
-    min-height: 200px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
 
         .yazi-hero h1 {
             font-size: 42px;
@@ -34,10 +34,11 @@
         }
 
         .yazi-icerik-alani {
-    max-width: 1000px;
-    margin: 50px auto;
-    padding: 0 40px;
-}
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 0 40px;
+        }
+
         .geri-don {
             display: inline-flex;
             align-items: center;
@@ -50,64 +51,114 @@
             transition: gap 0.2s;
         }
 
-        .geri-don:hover {
-            gap: 10px;
+        .geri-don:hover { gap: 10px; }
+
+        .icerik-kutu {
+            background: white;
+            border-radius: 12px;
+            padding: 50px 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            font-size: 17px;
+            line-height: 1.9;
+            color: #444;
+            white-space: pre-wrap;
+            min-height: 300px;
         }
 
-       .icerik-kutu {
-    background: white;
-    border-radius: 12px;
-    padding: 50px 60px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
-    font-size: 17px;
-    line-height: 1.9;
-    color: #444;
-    white-space: pre-wrap;
-    min-height: 300px;
-}
-        .paylasim {
-            margin-top: 40px;
-            padding-top: 30px;
-            border-top: 1px solid #eee;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        /* YORUMLAR */
+        .yorumlar-alani {
+            background: white;
+            border-radius: 12px;
+            padding: 40px 60px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+            margin-top: 30px;
         }
 
-        .paylasim span {
-            font-size: 14px;
-            color: #aaa;
+        .yorumlar-alani h3 {
+            font-size: 22px;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            border-left: 4px solid #3498db;
+            padding-left: 12px;
         }
 
-        .paylasim a {
+        .yorum-form input,
+        .yorum-form textarea {
+            width: 100%;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .yorum-form input:focus,
+        .yorum-form textarea:focus { border-color: #3498db; }
+
+        .yorum-form textarea { height: 100px; resize: vertical; }
+
+        .yorum-form button {
             background: #2c3e50;
             color: white;
-            padding: 10px 22px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-size: 14px;
-            font-weight: 500;
+            padding: 11px 28px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
             transition: background 0.2s;
         }
 
-        .paylasim a:hover {
-            background: #3498db;
+        .yorum-form button:hover { background: #3498db; }
+
+        .yorum-listesi { margin-top: 35px; }
+
+        .yorum-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .yorum-item:last-child { border-bottom: none; }
+
+        .yorum-item .yorum-isim {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 15px;
+            margin-bottom: 5px;
+        }
+
+        .yorum-item .yorum-tarih {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 8px;
+        }
+
+        .yorum-item .yorum-icerik {
+            font-size: 15px;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .bos-yorum {
+            color: #aaa;
+            font-size: 15px;
+            text-align: center;
+            padding: 20px 0;
         }
     </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
     <nav>
         <a href="/" class="logo"><img src="/img/logo.png" alt="BarsLab Logo"></a>
         <ul>
             <li><a href="/">Ana Sayfa</a></li>
             <li><a href="/blog">Blog</a></li>
-            <li><a href="/admin">Admin</a></li>
         </ul>
     </nav>
 
-    <!-- YAZI HERO -->
     <div class="yazi-hero">
         <h1 id="baslik">Yükleniyor...</h1>
         <div class="meta">
@@ -116,34 +167,92 @@
         </div>
     </div>
 
-    <!-- YAZI İÇERİĞİ -->
     <div class="yazi-icerik-alani">
         <a href="/blog" class="geri-don">← Blog'a Dön</a>
+
+        <!-- İÇERİK -->
         <div class="icerik-kutu">
             <div id="icerik"></div>
-            <div class="paylasim">
-                <span>Bu yazıyı faydalı buldunuz mu?</span>
-                <a href="/blog">Diğer Yazıları Gör</a>
+        </div>
+
+        <!-- YORUMLAR -->
+        <div class="yorumlar-alani">
+            <h3>💬 Yorumlar</h3>
+
+            <div class="yorum-form">
+                <input type="text" id="yorumIsim" placeholder="Adınız...">
+                <textarea id="yorumIcerik" placeholder="Yorumunuz..."></textarea>
+                <button onclick="yorumEkle()">Yorum Yap</button>
             </div>
+
+            <div class="yorum-listesi" id="yorumListesi"></div>
         </div>
     </div>
 
-    <!-- FOOTER -->
     <footer>
-        <p>© 2024 Barslab Blog. Tüm hakları saklıdır.</p>
+        <p>Created By Resul Çetin</p>
     </footer>
 
     <script>
         const id = window.location.pathname.split('/')[2];
 
-fetch(`/api/yazilar/${id}`)
-    .then(res => res.json())
-    .then(yazi => {
-        document.title = yazi.baslik + ' - Barslab';
-        document.getElementById('baslik').textContent = yazi.baslik;
-        document.getElementById('tarih').textContent = yazi.tarih;
-        document.getElementById('icerik').textContent = yazi.icerik;
-    });
+        // Yazıyı yükle
+        fetch(`/api/yazilar/${id}`)
+            .then(res => res.json())
+            .then(yazi => {
+                document.title = yazi.baslik + ' - Barslab';
+                document.getElementById('baslik').textContent = yazi.baslik;
+                document.getElementById('tarih').textContent = yazi.tarih;
+                document.getElementById('icerik').textContent = yazi.icerik;
+            });
+
+        // Yorumları yükle
+        function yorumlariYukle() {
+            fetch(`/api/yorumlar/${id}?onaylandi=1`)
+                .then(res => res.json())
+                .then(yorumlar => {
+                    const liste = document.getElementById('yorumListesi');
+                    if (yorumlar.length === 0) {
+                        liste.innerHTML = '<p class="bos-yorum">Henüz yorum yok. İlk yorumu sen yap!</p>';
+                        return;
+                    }
+                    liste.innerHTML = '';
+                    yorumlar.forEach(yorum => {
+                        liste.innerHTML += `
+                            <div class="yorum-item">
+                                <div class="yorum-isim">👤 ${yorum.isim}</div>
+                                <div class="yorum-tarih">${yorum.tarih}</div>
+                                <div class="yorum-icerik">${yorum.yorum}</div>
+                            </div>
+                        `;
+                    });
+                });
+        }
+
+        // Yorum ekle
+        function yorumEkle() {
+            const isim = document.getElementById('yorumIsim').value.trim();
+            const yorum = document.getElementById('yorumIcerik').value.trim();
+
+            if (!isim || !yorum) {
+                alert('Lütfen isim ve yorum girin!');
+                return;
+            }
+
+            fetch('/api/yorumlar', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ yazi_id: id, isim, yorum })
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('yorumIsim').value = '';
+                document.getElementById('yorumIcerik').value = '';
+                yorumlariYukle();
+            });
+        }
+
+        yorumlariYukle();
     </script>
 
 </body>

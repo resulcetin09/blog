@@ -3,8 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Barslab Blog</title>
+    <title>Hello World</title>
     <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .hero {
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+                url('/img/hero.png') center/cover no-repeat;
+    color: white;
+    text-align: center;
+    width: 1920px;
+    max-width: 100%;
+    height: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+        .hero h1 {
+            font-size: 52px;
+            margin-bottom: 15px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            text-shadow: 0 1px 6px rgba(0,0,0,0.3);
+        }
+
+        .hero a {
+            background: white;
+            color: #2c3e50;
+            padding: 14px 35px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: transform 0.2s;
+        }
+
+        .hero a:hover {
+            transform: scale(1.05);
+        }
+    </style>
 </head>
 <body>
 
@@ -14,52 +56,71 @@
         <ul>
             <li><a href="/">Ana Sayfa</a></li>
             <li><a href="/blog">Blog</a></li>
-            <li><a href="/admin">Admin</a></li>
         </ul>
     </nav>
 
     <!-- HERO -->
     <div class="hero">
-        <h1>Barslab Blog'a Hoşgeldiniz</h1>
+        <h1>Bloğuma Hoşgeldiniz</h1>
         <p>Yazılım, teknoloji ve daha fazlası hakkında yazılar</p>
         <a href="/blog">Yazıları Gör</a>
+    </div>
+
+    <!-- SABİTLENMİŞ YAZILAR -->
+    <div class="container" id="sabitliAlan" style="display:none;">
+        <h2>📌 Sabitlenmiş Yazılar</h2>
+        <div class="kartlar" id="sabitliYazilar"></div>
     </div>
 
     <!-- SON YAZILAR -->
     <div class="container">
         <h2>Son Yazılar</h2>
-        <div class="kartlar" id="sonYazilar">
-            <!-- Yazılar buraya gelecek -->
-        </div>
+        <div class="kartlar" id="sonYazilar"></div>
     </div>
 
     <!-- FOOTER -->
     <footer>
-        <p>© 2024 Barslab Blog. Tüm hakları saklıdır.</p>
+        <p>Created By Resul Çetin</p>
     </footer>
 
     <script>
-        // Son 3 yazıyı ana sayfada göster
+        // Sabitlenmiş yazıları göster
+        fetch('/api/sabitliler')
+            .then(res => res.json())
+            .then(yazilar => {
+                if (yazilar.length > 0) {
+                    document.getElementById('sabitliAlan').style.display = 'block';
+                    const konteyner = document.getElementById('sabitliYazilar');
+                    yazilar.forEach(yazi => {
+                        konteyner.innerHTML += `
+                            <div class="kart" onclick="window.location='/yazi/${yazi.id}'" style="cursor:pointer;">
+                                <h3>📌 ${yazi.baslik}</h3>
+                                <p>${yazi.icerik.substring(0, 100)}...</p>
+                                <span class="tarih">${yazi.tarih}</span>
+                            </div>
+                        `;
+                    });
+                }
+            });
+
+        // Son 3 yazıyı göster
         fetch('/api/yazilar')
             .then(res => res.json())
             .then(yazilar => {
                 const konteyner = document.getElementById('sonYazilar');
-                
                 if (yazilar.length === 0) {
                     konteyner.innerHTML = '<p style="color:#aaa;">Henüz yazı yok.</p>';
                     return;
                 }
-
-                // Sadece ilk 3 yazıyı göster
-yazilar.slice(0, 3).forEach(yazi => {
-    konteyner.innerHTML += `
-        <div class="kart" onclick="window.location='/yazi/${yazi.id}'" style="cursor:pointer;">
-            <h3>${yazi.baslik}</h3>
-            <p>${yazi.icerik.substring(0, 100)}...</p>
-            <span class="tarih">${yazi.tarih}</span>
-        </div>
-    `;
-});
+                yazilar.slice(0, 3).forEach(yazi => {
+                    konteyner.innerHTML += `
+                        <div class="kart" onclick="window.location='/yazi/${yazi.id}'" style="cursor:pointer;">
+                            <h3>${yazi.baslik}</h3>
+                            <p>${yazi.icerik.substring(0, 100)}...</p>
+                            <span class="tarih">${yazi.tarih}</span>
+                        </div>
+                    `;
+                });
             });
     </script>
 
