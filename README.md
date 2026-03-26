@@ -35,30 +35,6 @@
 
 ---
 
-## 📸 Ekran Görüntüleri
-
-### 🏠 Ana Sayfa
-> Hero alanı, BarsLab logosu ve son yazılar kartları ile karşılama sayfası.
-
-![Ana Sayfa](screenshots/anasayfa.png)
-
-### 📝 Blog Sayfası
-> Tüm yazıların kart yapısında listelendiği blog sayfası.
-
-![Blog Sayfası](screenshots/blog.png)
-
-### 🔐 Admin Giriş Sayfası
-> Yönetim paneline erişim için güvenli giriş formu.
-
-![Admin Giriş](screenshots/giris.png)
-
-### ⚙️ Admin Paneli
-> Yazı ekleme formu ve mevcut yazıları yönetme arayüzü.
-
-![Admin Panel](screenshots/adminpanel.png)
-
----
-
 ## 🛠️ Kullanılan Teknolojiler
 
 ### Backend (Sunucu Tarafı)
